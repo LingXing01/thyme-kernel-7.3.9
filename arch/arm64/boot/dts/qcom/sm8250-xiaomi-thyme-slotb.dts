@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#include "sm8250-xiaomi-thyme-logdump.dts"
+
+/ {
+	qcom,msm-id = <0x164 0x20001>, <0x164 0x20000>, <0x164 0x10000>;
+	qcom,board-id = <0x0 0x0>;
+};

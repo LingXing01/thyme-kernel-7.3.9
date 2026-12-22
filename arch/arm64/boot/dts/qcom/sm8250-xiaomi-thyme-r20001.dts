@@ -1,0 +1,5 @@
+#include "sm8250-xiaomi-thyme-diag73.dts"
+/ {
+ qcom,msm-id = <0x164 0x20001>;
+ /delete-node/ memory@80000000;
+};

@@ -1,0 +1,7 @@
+#include "sm8250-xiaomi-thyme-slotb-usb.dts"
+/ {
+ qcom,msm-id = <0x164 0x20001>;
+ /delete-node/ memory@80000000;
+};
+&framebuffer { status = "okay"; };
+&gpi_dma1 { compatible = "qcom,sm8250-thyme-gpi1", "qcom,sm8250-gpi-dma", "qcom,sdm845-gpi-dma"; };

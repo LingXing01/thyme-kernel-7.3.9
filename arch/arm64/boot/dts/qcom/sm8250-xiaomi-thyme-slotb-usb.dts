@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#include "sm8250-xiaomi-thyme.dts"
+
+/ {
+	model = "Xiaomi Mi 10S (thyme) - Linux 7.3.9 bringup";
+	qcom,msm-id = <0x164 0x20001>, <0x164 0x20000>, <0x164 0x10000>;
+	qcom,board-id = <0x0 0x0>;
+};
+
+/* Keep simple-framebuffer alive for stage-1 while enabling apps_smmu for USB & UFS */
+&dispcc		{ status = "disabled"; };
+&mdss		{ status = "disabled"; };
+&mdss_dsi0	{ status = "disabled"; };
+&mdss_dsi0_phy	{ status = "disabled"; };
+&mdm0		{ status = "disabled"; };
+&pcie2		{ status = "disabled"; };
+&pcie2_phy	{ status = "disabled"; };
+
+&vreg_l14a_1p8 { regulator-always-on; };
+&vreg_l2a_3p1  { regulator-always-on; };
+&vreg_l5a_0p875 { regulator-always-on; };
+&vreg_l9a_1p2  { regulator-always-on; };
+
+/* Force USB peripheral mode for instant ADB gadget bring-up */
+&usb_1_dwc3 {
+	dr_mode = "peripheral";
+	/delete-property/ usb-role-switch;
+};
